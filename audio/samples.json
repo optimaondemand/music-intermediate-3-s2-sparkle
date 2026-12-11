@@ -1,0 +1,26 @@
+{
+ "piano": {
+  "file": "sample-piano.mp3",
+  "base_hz": 261.76,
+  "duration_s": 0.48,
+  "generation_id": "Q4J5rEbydeQ6pWL9l9rd"
+ },
+ "flute": {
+  "file": "sample-flute.mp3",
+  "base_hz": 526.41,
+  "duration_s": 1.6,
+  "generation_id": "6GetQ8lpoGhhTaqkTh0Z"
+ },
+ "cello": {
+  "file": "sample-cello.mp3",
+  "base_hz": 97.99,
+  "duration_s": 1.0,
+  "generation_id": "W9SuaISATqtPdVeNE1S8"
+ },
+ "marimba": {
+  "file": "sample-marimba.mp3",
+  "base_hz": 525.22,
+  "duration_s": 2.0,
+  "generation_id": "xo6n4D4td5OEsOyqIBO9"
+ }
+}

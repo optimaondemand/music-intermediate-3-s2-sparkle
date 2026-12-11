@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Read and Conduct</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%}
+.sig button{font-size:20px;font-weight:900}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:12px 0}
+.two .bx{border:3px solid var(--purple);background:var(--purple-l);border-radius:16px;padding:12px;font-weight:800}
+.two .eq{font-size:30px;font-weight:900;color:var(--green)}
+.stf{position:relative;height:120px;margin:14px auto 0;max-width:600px;background:#fff;border:2px solid var(--line);border-radius:12px}
+.stf i.ln{position:absolute;left:12px;right:12px;height:2px;background:#1f3a63}
+.stf .cl{position:absolute;left:14px;top:4px;font-size:12px;font-weight:800;color:#667}
+.stf .in{position:absolute;left:64px;right:14px;top:0;bottom:0}
+.stf b.nt{position:absolute;width:20px;height:15px;border-radius:50%;background:#1f3a63;transform:translate(-50%,50%)}
+.stf b.nt::after{content:'';position:absolute;width:2px;height:38px;background:#1f3a63;right:0;bottom:7px}
+.stf b.nt.dn::after{right:auto;left:0;bottom:auto;top:7px}
+.stf b.nt.on,.stf b.nt.on::after{background:var(--green)}
+.stf b.nt.on{box-shadow:0 0 0 6px var(--green-l)}
+.nms{display:flex;max-width:600px;margin:4px auto 0;padding-left:64px;padding-right:14px;box-sizing:border-box}
+.nms span{flex:1;text-align:center;font-weight:900;font-size:22px;color:var(--purple)}
+.nms span small{display:block;font-size:13px;color:#667;font-weight:700}
+.nms.hide span b{visibility:hidden}
+.rub{width:100%;border-collapse:collapse;font-size:16px}
+.rub td,.rub th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+</style></head>
+<body data-lesson="mi3s2-w23-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE III</div><h1><a href="index.html" title="Back to the Spring map">Lesson 3 · Read and Conduct</a></h1><div class="meta">Week 23 · The Conductor's Baton · Lesson 3 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] - one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] - one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Two Skills at Once">
+  <h2>👀✋ Eyes read, hand beats</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to read a short treble-clef exercise while I conduct the beat.</li><li>I will be able to say the note name on each beat to keep my reading and my hand together.</li><li>I will be able to slow down when my reading and my beat drift apart.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l3-m1"><b class="name">Ms. Melody</b>Now you put two skills together. Your <b>eyes</b> read the notes on the staff. Your <b>hand</b> keeps the beat. The trick is to let the hand keep going while the eyes move. Start slow. If the two drift apart, slow down until they line up again.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="two"><div class="bx">👀 Eyes<br>read the notes</div><div class="eq">+</div><div class="bx">✋ Hand<br>beats the pattern</div></div>
+  <p style="text-align:center"><b>Say the note name on each beat</b> as your hand marks it. Tap a note to hear it.</p>
+  <div class="stf" id="ref"><span class="cl">Treble clef</span><div class="in" id="refin"></div></div>
+  <div class="nms" id="refn"></div>
+  <div class="act g"><span class="num">2</span><h3>Check how the two skills fit together</h3>
+    <p>When you read notes and conduct at the same time and they start to drift apart, you should slow down until they line up again. True or false?</p>
+    <div class="choice" data-q="q6" data-label="What to do when reading and beating drift apart" data-ans="True" data-ok="Yes. Slowing down lets your hand and your reading line back up." data-no="Speeding up makes the drift worse. What fixes it?"><button>True</button><button>False</button></div>
+    <p>Why is it helpful to <b>say the note name on each beat</b> while you conduct?</p>
+    <div class="choice" data-q="q7" data-label="Why say the note on each beat" data-ans="It keeps your reading and your beating together" data-ok="Right. Saying the note on each beat keeps your reading and your hand together." data-no="Saying a note on every beat links your eyes to your hand."><button>It makes the music louder</button><button>It changes the time signature</button><button>It keeps your reading and your beating together</button><button>It tells you the title of the piece</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Use the staff. Lines from the bottom are E, G, B, D, F. The spaces from the bottom are F, A, C, E. Say them out loud in order until they feel easy.">What if I do not know a note name?</button><button data-a="Use whichever hand feels natural. Keep the pattern the same way every time.">Which hand should I use?</button><button data-a="Your eyes and your hand each need a steady rhythm. At a slower speed they can learn to work together, and then you can speed up.">Why does slowing down help?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Read and Conduct →</button></div>
+
+</section>
+<section class="tab" data-title="Read and Conduct">
+  <h2>🎶 Read while you conduct</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l3-m2"><b class="name">Ms. Melody</b>Pick an exercise. Press start. You hear four clicks to set the tempo. Then follow the gold dot with your hand and <b>say the note name</b> as each note lights up. Keep your hand even, even if you have to read more slowly.</div></div>
+  <div class="act"><span class="num">3</span>
+    <div class="choice" id="xpick"><button data-i="0" class="right">Exercise A, 4/4</button><button data-i="1">Exercise B, 4/4</button><button data-i="2">Exercise C, 3/4</button><button data-i="3">Exercise D, 2/4</button></div>
+    <div class="stf" id="xs"><span class="cl">Treble clef</span><div class="in" id="xsin"></div></div>
+    <div class="nms" id="xn"></div>
+    <canvas id="xc" width="420" height="280"></canvas>
+    <p style="text-align:center"><b>Count:</b> <span id="xcnt" style="font-size:34px;color:var(--purple);font-weight:900">-</span></p>
+    <label style="display:block;text-align:center;margin:6px"><input type="checkbox" id="xsound" checked> Play each note for me</label>
+    <div class="cmp"><button class="btn green" id="xgo">▶ Start (3 times through)</button><button class="btn ghost" id="xstop">■ Stop</button></div>
+  </div>
+  <div class="act g5"><h3>⭐ Grade 5 Challenge: read without the letters</h3>
+    <p>Turn the letters off. Conduct and say the note names from the staff alone. Write the names you said for the exercise you picked. Then press Show letters to check yourself.</p>
+    <div class="cmp"><button class="btn ghost" id="xhide">🙈 Hide the letters</button><button class="btn ghost" id="xshow">👁️ Show letters</button></div>
+    <textarea id="ans-g5" data-save="g5" data-label="Grade 5 Challenge: the names I said" placeholder="I said: ..."></textarea>
+    <div class="fb" id="xfb"></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Record It →</button></div>
+
+</section>
+<section class="tab" data-title="Record It">
+  <h2>🎥 Record reading and conducting</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l3-m3"><b class="name">Ms. Melody</b>Here is your recording task. Practice the exercise slowly until the beat and the reading stay together. Then record one clean take.</div></div>
+  <div class="act"><span class="num">4</span><h3>Your recording task</h3>
+    <ol><li>Pick a short reading exercise: a few measures of treble-clef notes you can already read, in 2/4, 3/4 or 4/4. You can use one from this lesson.</li><li>Read while you conduct. Beat the pattern for your time signature with one hand and say or sing the note names on the beat. Keep a steady tempo.</li><li>Record it once through, so your teacher can see your hand and hear your reading. Use Canvas Studio or upload a video file.</li></ol>
+    <p>Turn the recording in to the Reading and Conducting assignment, not here.</p>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Make your plan</h3>
+    <p>Which exercise and time signature will you use? What will you do if your hand and your reading start to drift apart?</p>
+    <textarea id="ans-plan" data-save="plan" data-label="My recording plan" placeholder="I will use Exercise ... in ... time. If we drift apart I will ..."></textarea>
+    <div class="checklist"><label><input type="checkbox"> I read a short treble-clef exercise out loud or by singing, and conducted at the same time.</label><label><input type="checkbox"> My beat stayed steady.</label><label><input type="checkbox"> My hand is easy to see and my reading is clear to hear.</label></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>How your teacher will look at it</h3>
+    <table class="rub"><tr><th>Part</th><th>What it means</th></tr><tr><td>Musical accuracy</td><td>The notes are right and the beat is steady the whole way.</td></tr><tr><td>Effort</td><td>It is clear you practiced.</td></tr><tr><td>Task completion</td><td>You read and conducted together in one recording.</td></tr><tr><td>Audio and video quality</td><td>Your hand is easy to see and your reading is clear to hear.</td></tr></table>
+    <p>How ready are you to record?</p>
+    <div class="choice" data-q="ready" data-label="Ready to record"><button>Ready, my beat and reading stay together</button><button>Almost ready, I need one more slow practice</button><button>Not ready, I will slow down and practice more</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My notes</h2>
+  <div class="act g"><span class="num">7</span>
+    <h3>What helped you keep a steady tempo this week? What was trickiest about reading and conducting at the same time?</h3>
+    <textarea id="ans-tricky" data-save="tricky" data-label="What helped and what was trickiest" placeholder="What helped me keep a steady tempo was ... The trickiest part was ..."></textarea>
+    <h3>Add a Weekly Entry to your Music Journal</h3>
+    <p>Open your Music Journal organizer and add a new Weekly Entry. For <b>What I learned</b>, explain what tempo means and how you keep it steady. For <b>A question I still have</b>, write what is trickiest about reading and conducting at the same time. Then write here what you added.</p>
+    <textarea id="ans-journal" data-save="journal" data-label="What I added to my Music Journal" placeholder="What I learned: ... A question I still have: ..."></textarea>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I read each exercise while I conducted.</label><label><input type="checkbox"> I tried slowing down when my reading and beat drifted.</label><label><input type="checkbox"> I wrote my plan and my Grade 5 Challenge.</label><label><input type="checkbox"> I added a Weekly Entry to my Music Journal organizer.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l3-m4"><b class="name">Ms. Melody</b>Holding the beat steady while your eyes move takes self-government, the same focus you use to stay on task. Well done this week.</div></div>
+
+</section>
+</main>
+<footer>Music Intermediate III · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18){pianoNote(f,d,v);}
+function tnOld(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const PFX='mi3s-w23-l3';
+const sv=(k,v)=>localStorage.setItem(PFX+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(PFX+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+
+const PAT={2:[[210,250],[210,70]],3:[[210,250],[340,190],[210,70]],4:[[210,250],[90,190],[340,190],[210,70]]};
+function drawPat(cx,n,pos){cx.clearRect(0,0,420,300);const p=PAT[n];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+function runConduct(cx,seq,beatMs,ci,onBeat,onEnd){const beats=[];seq.forEach((n,m)=>{for(let b=0;b<n;b++)beats.push({n:n,b:b,m:m});});
+ const t0=performance.now();let last=-1,raf=0,dead=false,started=false;
+ const f=now=>{if(dead)return;const e=(now-t0)/beatMs-ci;
+  if(e<0){const k=Math.floor(e+ci);if(k!==last){last=k;click(k===0);onBeat&&onBeat(null,k);}raf=requestAnimationFrame(f);return;}
+  if(!started){started=true;last=-1;}
+  const bi=Math.floor(e);if(bi>=beats.length){dead=true;onEnd&&onEnd();return;}
+  const cur=beats[bi],p=PAT[cur.n],z=p[cur.b],a=p[(cur.b+cur.n-1)%cur.n],fr=e-bi,k=Math.min(1,fr*2.2),ease=1-Math.pow(1-k,3);
+  drawPat(cx,cur.n,[a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(k*Math.PI)*22]);
+  if(bi!==last){last=bi;click(cur.b===0);onBeat&&onBeat(cur,bi);}
+  raf=requestAnimationFrame(f);};
+ raf=requestAnimationFrame(f);return {stop(){dead=true;cancelAnimationFrame(raf);}};}
+
+const NM={E:[0,NOTE.E4],F:[1,NOTE.F4],G:[2,NOTE.G4],A:[3,NOTE.A4],B:[4,NOTE.B4],C:[5,NOTE.C5],D:[6,NOTE.D5]};
+function staff(el,notes){el.innerHTML='';for(let k=0;k<5;k++){const l=document.createElement('i');l.className='ln';l.style.bottom=(20+k*16)+'px';el.parentElement.appendChild(l);}
+ notes.forEach((n,i)=>{const b=document.createElement('b');b.className='nt'+(NM[n][0]>=4?' dn':'');b.style.left=((i+.5)/notes.length*100)+'%';b.style.bottom=(20+NM[n][0]*8)+'px';b.dataset.n=n;el.appendChild(b);});}
+function clearLines(box){box.querySelectorAll('i.ln').forEach(x=>x.remove());}
+function names(el,notes,n){el.innerHTML=notes.map((x,i)=>'<span><b>'+x+'</b><small>beat '+(i+1)+'</small></span>').join('');}
+/* reference staff: the nine notes */
+const REF=['E','F','G','A','B','C','D'];
+const rb=$('refin');clearLines(rb.parentElement);staff(rb,REF);names($('refn'),REF);
+rb.querySelectorAll('b.nt').forEach(x=>x.style.cursor='pointer');
+rb.querySelectorAll('b.nt').forEach(x=>x.onclick=()=>{tn(NM[x.dataset.n][1],.6,.2);x.classList.add('on');setTimeout(()=>x.classList.remove('on'),500);});
+/* exercises */
+const EX=[{n:4,notes:['E','G','B','G']},{n:4,notes:['F','A','C','A']},{n:3,notes:['G','B','D']},{n:2,notes:['B','G']}];
+let xi=0,xrun=null;const xc=$('xc').getContext('2d');
+function loadX(){const e=EX[xi];clearLines($('xs'));staff($('xsin'),e.notes);names($('xn'),e.notes);drawPat(xc,e.n);$('xcnt').textContent='-';}
+loadX();
+function stopX(){if(xrun)xrun.stop();xrun=null;$('xcnt').textContent='-';$('xsin').querySelectorAll('b.nt').forEach(x=>x.classList.remove('on'));drawPat(xc,EX[xi].n);}
+document.querySelectorAll('#xpick button').forEach(b=>b.onclick=()=>{xi=+b.dataset.i;document.querySelectorAll('#xpick button').forEach(x=>x.classList.remove('right'));b.classList.add('right');stopX();loadX();});
+$('xgo').onclick=()=>{stopX();const e=EX[xi];const d=ld('ex',[]);if(!d.includes(xi)){d.push(xi);sv('ex',d);}
+ xrun=runConduct(xc,[e.n,e.n,e.n],900,4,(cur,i)=>{const nodes=$('xsin').querySelectorAll('b.nt');nodes.forEach(x=>x.classList.remove('on'));if(!cur){$('xcnt').textContent='Get ready '+(i+1);return;}
+  $('xcnt').textContent=cur.b+1;nodes[cur.b].classList.add('on');if($('xsound').checked)tn(NM[e.notes[cur.b]][1],.6,.2);},stopX);};
+$('xstop').onclick=stopX;
+$('xhide').onclick=()=>{$('xn').classList.add('hide');$('xfb').textContent='';};
+$('xshow').onclick=()=>{$('xn').classList.remove('hide');$('xfb').className='fb ok';$('xfb').textContent='The names for this exercise: '+EX[xi].notes.join(', ')+'. Compare them with what you wrote.';sv('shown',1);};
+window.pdfExtra=()=>{const d=ld('ex',[]);return '<h3>Exercises I read while conducting</h3><p>'+(d.map(i=>'Exercise '+'ABCD'[i]+' ('+EX[i].n+'/4)').join(', ')||'(none)')+'</p>';};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013110-w23-l3-read-and-conduct", "title": "Lesson 3 · Read and Conduct", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013110","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.118(b)(2)(B)","role":"assess"},{"fw":"al","code":"9","role":"assess"},{"fw":"mo","code":"MU:Pr4B.5b","role":"assess"},{"fw":"fl","code":"MU.5.S.3.3","role":"assess"}],"blocks":{"your-name":{"hash":"3196b264d3e3","tags":[{"fw":"tx","code":"117.118(b)(2)(B)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.5b","role":"practice"}]},"your-recording-task":{"hash":"05aeba430d40","tags":[{"fw":"tx","code":"117.118(b)(2)(B)","role":"assess"},{"fw":"al","code":"9","role":"assess"},{"fw":"mo","code":"MU:Pr4B.5b","role":"assess"},{"fw":"fl","code":"MU.5.S.3.3","role":"assess"}]}}}</script>
+</body></html>

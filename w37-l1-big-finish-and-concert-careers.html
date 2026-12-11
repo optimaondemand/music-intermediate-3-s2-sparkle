@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Your Big Finish and Concert Careers</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+@media(max-width:480px){.piano{zoom:.62}.stepgrid .r{flex-wrap:wrap;gap:4px}.stepgrid .lab{width:100%}.stepgrid .st{width:34px;height:40px;font-size:14px}.stepgrid .st.q{margin-left:0}}
+.nine{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.nine .nc{border:3px solid var(--purple);background:var(--purple-l);border-radius:14px;padding:10px 12px;font-weight:800;color:var(--navy);font-size:17px}.nine .nc small{display:block;color:var(--purple);font-size:14px}.room .s .sym{font-size:44px}
+</style></head>
+<body data-lesson="mi3s2-w37-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE III</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Your Big Finish and Concert Careers</a></h1><div class="meta">Week 37 · The Grand Finale · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] - one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] - one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Big Finish">
+<h2>🎉 Your big finish</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to describe the nine parts of the Final Music Review Project.</li><li>I will be able to name jobs that make a live concert possible and explain why live performances matter.</li><li>I will be able to recall key facts from the year that my project will use.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w37-l1-m1"><b class="name">Ms. Melody</b>This is the last module of Music Intermediate III. You will show everything you learned this year in a Final Music Review Project with nine short sub-pages. Today is your guide and warm-up. First, look at the whole thing at a glance.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>The nine sub-pages at a glance</h3><div class="nine"><div class="nc"><small>37.1</small>String Instruments</div><div class="nc"><small>37.2</small>Woodwind Instruments</div><div class="nc"><small>37.3</small>Brass Instruments</div><div class="nc"><small>37.4</small>Percussion Instruments</div><div class="nc"><small>37.5</small>Notation and Accidentals</div><div class="nc"><small>37.6</small>Rhythm and Note Values</div><div class="nc"><small>37.7</small>Treble Clef Reading</div><div class="nc"><small>37.8</small>Music History and Composers</div><div class="nc"><small>37.9</small>Personal Reflection</div></div><p>Your Music Journal is your best friend for this project. You have added a Weekly Entry all year, so much of what you need is already there in your own words. Watch this short review of the string family to warm up your memory.</p><p>Which group lists the <b>string</b> instruments?</p><div class="choice" data-q="strlist" data-label="Which group lists the string instruments" data-ans="Violin, viola, cello, double bass" data-ok="Yes! Violin, viola, cello, and double bass are the string family." data-no="Strings are played with a bow or plucked. Which group has instruments like that?"><button>Trumpet, trombone, tuba</button><button>Violin, viola, cello, double bass</button><button>Flute, oboe, clarinet</button><button>Snare drum, cymbals, timpani</button></div></div><h3>Watch: Review of the String Family</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/UqfUm7kyj7s" title="Review of the String Family" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=UqfUm7kyj7s" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to Backstage Pass →</button></div>
+</section>
+<section class="tab" data-title="Backstage Pass">
+<div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w37-l1-m2"><b class="name">Ms. Melody</b>Before you review the year, step backstage. A live concert needs far more people than the ones you see on stage. Tap each station to meet a job and hear a sound from it. Then think about why live performances matter.</div></div><div class="act"><span class="num">3</span><h3>Visit all five jobs</h3><div class="room" id="room" data-obl-immersive="walk-through: backstage at a concert venue with five jobs"><h3>Backstage at the Concert Hall</h3><div class="stn" id="stn"></div><div class="info" id="info">Tap a station to meet the job.</div></div><p><b id="seen">Jobs visited: 0 of 5</b></p></div><div class="act g"><span class="num">4</span><h3>Why do live performances matter?</h3><p>Which sentence best explains why live performances matter?</p><div class="choice" data-q="live" data-label="Why live performances matter" data-ans="Ticket sales support the venue, and being in the room is an experience a recording cannot fully replace" data-ok="Yes! Live shows build an audience for the artist, ticket sales support the venue, and being in the room is an experience a recording cannot fully replace." data-no="Think about all three people: the artist, the venue, and the audience."><button>They only matter to the performer</button><button>Recordings always sound the same as being there live</button><button>Ticket sales support the venue, and being in the room is an experience a recording cannot fully replace</button><button>Live shows do not need any staff besides the performer</button></div><p>Which concert-venue job sounds most interesting to you? There is no wrong answer.</p><div class="choice" data-ci="job"><button>Performer</button><button>Conductor</button><button>Sound engineer</button><button>Stage crew or venue staff</button></div><h3>Name one concert-venue job that interests you and, in one or two sentences, say why live performances matter to musicians and venues. You will use this in sub-page 37.9.</h3><textarea id="ans-job" data-save="job" data-label="A concert-venue job that interests me" placeholder="The job that interests me is ... because ... Live performances matter because ..."></textarea></div>
+<div class="next"><button class="btn">Continue to Warm Up Memory →</button></div>
+</section>
+<section class="tab" data-title="Warm Up Memory">
+<div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w37-l1-m3"><b class="name">Ms. Melody</b>Your project will use facts from all year. Warm up your memory with three quick checks and two ear tests. Then plan how you will make your project shine.</div></div><div class="act"><span class="num">5</span><h3>Quick memory checks</h3><p>A sharp does what to a note?</p><div class="choice" data-q="sharp" data-label="What a sharp does" data-ans="Raises it one half step" data-ok="Yes! A sharp raises a note one half step." data-no="A sharp points up. Which way does it move the note?"><button>Lowers it one half step</button><button>Raises it one half step</button><button>Makes it louder</button><button>Makes it faster</button></div><p>How many beats does a whole note last?</p><div class="choice" data-q="whole" data-label="Beats in a whole note" data-ans="4 beats" data-ok="Right! A whole note lasts four beats in four-four time." data-no="A whole note is the longest note value you studied. Four quarter notes fit inside it."><button>1 beat</button><button>2 beats</button><button>half a beat</button><button>4 beats</button></div><p>Which composer wrote Symphony No. 5 and Symphony No. 9?</p><div class="choice" data-q="beeth" data-label="Composer of Symphony 5 and 9" data-ans="Beethoven" data-ok="Yes! Beethoven wrote Symphony No. 5 and Symphony No. 9, which holds the Ode to Joy." data-no="This composer kept writing music even after losing his hearing."><button>Louis Armstrong</button><button>Dave Brubeck</button><button>Beethoven</button><button>Elvis Presley</button></div></div><div class="act g"><span class="num">6</span><h3>Name that family</h3><button class="btn green" data-nf="strings">▶ Mystery sound 1</button> <button class="btn green" data-nf="woodwinds">▶ Mystery sound 2</button><p>Which family is mystery sound 1?</p><div class="choice" data-q="m1" data-label="Mystery sound 1" data-ans="Strings" data-ok="Yes! That is a bowed string sound." data-no="Listen for a smooth, singing sound made with a bow."><button>Brass</button><button>Strings</button><button>Percussion</button><button>Woodwinds</button></div><p>Which family is mystery sound 2?</p><div class="choice" data-q="m2" data-label="Mystery sound 2" data-ans="Woodwinds" data-ok="Right! A bright, airy melody like that comes from the woodwinds." data-no="Listen for the sound of air across a tube."><button>Woodwinds</button><button>Brass</button><button>Strings</button><button>Percussion</button></div></div><p>Looking back at the whole year, which part did you enjoy the most? There is no wrong answer.</p><div class="choice" data-ci="enjoy"><button>The instruments</button><button>Reading and rhythm</button><button>The composers and history</button></div><div class="act g5"><h3>⭐ Grade 5 Challenge: make your project shine</h3><p>Specific examples and your own voice make a project excellent. Plan where you will add a short recording (sing a scale, clap a rhythm, or read a few notes) and where you will include a clear example on a sub-page.</p><textarea id="ans-g5" data-save="g5" data-label="Grade 5 Challenge: my project plan" placeholder="I will add a recording to sub-page ... I will include this example on sub-page ..."></textarea></div>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My final journal entry</h2><div class="act"><span class="num">7</span><h3>Music Journal</h3><p>Open your Music Journal organizer and add your final Weekly Entry of the year. For <b>What I learned</b>, list the four instrument families and one concert-venue job that interested you. For your reflection line, name one thing you are proud of learning this year. You will use this in sub-page 37.9.</p><p><button class="btn ghost" type="button" onclick="if(!this.dataset.t)this.dataset.t=this.textContent;this.textContent=&#39;✓ &#39;+this.dataset.t">I added my Weekly Entry</button></p></div><div class="act g"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I looked at all nine sub-pages of the project.</label><label><input type="checkbox"> I visited all five backstage jobs and wrote one job and why live performances matter.</label><label><input type="checkbox"> I finished the memory checks and the Grade 5 Challenge.</label><label><input type="checkbox"> I added my final Weekly Entry to my Music Journal organizer.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w37-l1-m4"><b class="name">Ms. Melody</b>You made it to the finish line of the year. When you build your project, take it one sub-page at a time.</div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="The project has nine short sub-pages. Do one at a time, and start with the one you feel best about. Your Music Journal already holds many of the facts you need.">How long will the project take?</button><button data-a="Yes. Where it fits, you can add a short recording, such as singing a scale, clapping a rhythm, or reading a few notes. Your teacher tells you how to attach it.">Can I add a recording?</button><button data-a="A sound engineer makes sure the audience can hear the music clearly and balances the sound of the performers.">What does a sound engineer do?</button><button data-a="No. Use song and work titles only, with no lyrics.">Do I have to include song lyrics?</button></div><div class="ans"></div></details>
+
+</section>
+
+</main>
+<footer>Music Intermediate III · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){if(playSample('marimba',f,1.0,.3))return;tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){pianoNote(f,1.1,.25);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>hitOr('snare-tap',1,1,()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');}),
+ bass:()=>hitOr('bass-drum-hit',.9,1,()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);}),
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){if(playSample('flute',f,d,.2))return;tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an item first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+document.querySelectorAll('[data-ci]').forEach(box=>{const k='mi3s-w37-l1:ci:'+box.dataset.ci;const sv=localStorage.getItem(k);box.querySelectorAll('button').forEach(b=>{if(b.textContent===sv)b.classList.add('right');b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('right'));b.classList.add('right');localStorage.setItem(k,b.textContent);};});});
+
+const JOBS=[
+ {k:'perf',g:'🎤',n:'Performer',t:'Plays or sings the music. For the artist, a live show builds an audience, earns income, and connects them with fans in a way a recording cannot.',s:()=>seq([60,64,67,72],300,m=>mallet(mf(m)))},
+ {k:'cond',g:'🎼',n:'Conductor',t:'Leads the group and keeps everyone together with a steady beat and clear signals.',s:()=>{for(let i=0;i<4;i++)setTimeout(()=>click(i===0),i*500);}},
+ {k:'snd',g:'🎧',n:'Sound engineer',t:'Makes sure the audience can hear clearly by balancing the sounds of the performers.',s:()=>{[.07,.14,.22,.3].forEach((v,i)=>setTimeout(()=>pianoNote(mf(67),.35,v),i*380));}},
+ {k:'crew',g:'🛠️',n:'Stage crew',t:'Sets up equipment and keeps the show running smoothly behind the scenes.',s:()=>{DR.bass();setTimeout(DR.bass,380);setTimeout(DR.snare,760);}},
+ {k:'venue',g:'🎫',n:'Venue and box office staff',t:'Runs the building and sells tickets. Ticket sales support the building, the staff, and future shows.',s:()=>chime()}];
+const stn=document.getElementById('stn'),info=document.getElementById('info'),seenEl=document.getElementById('seen');
+let seen=JSON.parse(localStorage.getItem('mi3s-w37-l1:seen')||'[]');
+JOBS.forEach(j=>{const b=document.createElement('button');b.type='button';b.className='s';b.dataset.k=j.k;b.innerHTML='<div class="sym">'+j.g+'</div>'+j.n;
+ b.onclick=()=>{stn.querySelectorAll('.s').forEach(x=>x.classList.remove('on'));b.classList.add('on');j.s();info.innerHTML='<b>'+j.n+'</b><br>'+j.t;
+  if(!seen.includes(j.k)){seen.push(j.k);localStorage.setItem('mi3s-w37-l1:seen',JSON.stringify(seen));}paintSeen();};stn.appendChild(b);});
+function paintSeen(){stn.querySelectorAll('.s').forEach(b=>b.classList.toggle('seen',seen.includes(b.dataset.k)));seenEl.textContent='Jobs visited: '+seen.length+' of 5'+(seen.length===5?'. You saw the whole venue!':'');}
+paintSeen();
+document.querySelectorAll('[data-nf]').forEach(b=>b.onclick=()=>FAMS[b.dataset.nf]());
+window.pdfExtra=()=>'';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013110-w37-l1-big-finish-and-concert-careers", "title": "Lesson 1 · Your Big Finish and Concert Careers", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013110","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.5.F.2.1","role":"assess"},{"fw":"fl","code":"MU.5.F.2.2","role":"assess"},{"fw":"tx","code":"117.118(b)(2)(A)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.5b","role":"practice"},{"fw":"ar","code":"PR.5","role":"practice"},{"fw":"tx","code":"117.118(b)(1)(B)","role":"practice"},{"fw":"fl","code":"MU.5.C.1.3","role":"practice"}],"blocks":{"watch-review-of-the-string-family":{"hash":"4cd34d1101dc","tags":[{"fw":"fl","code":"MU.5.F.2.1","role":"teach"}]},"visit-all-five-jobs":{"hash":"3f64b2dab48f","tags":[{"fw":"fl","code":"MU.5.F.2.2","role":"practice"}]},"name-one-concert-venue-job-that-interest":{"hash":"b43f4fbf4373","tags":[{"fw":"fl","code":"MU.5.F.2.1","role":"assess"},{"fw":"fl","code":"MU.5.F.2.2","role":"assess"}]},"quick-memory-checks":{"hash":"e0b48498fcaa","tags":[{"fw":"tx","code":"117.118(b)(2)(A)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.5b","role":"practice"},{"fw":"ar","code":"PR.5","role":"practice"}]},"name-that-family":{"hash":"9972b47d39f6","tags":[{"fw":"tx","code":"117.118(b)(1)(B)","role":"practice"},{"fw":"fl","code":"MU.5.C.1.3","role":"practice"}]}}}</script>
+</body></html>

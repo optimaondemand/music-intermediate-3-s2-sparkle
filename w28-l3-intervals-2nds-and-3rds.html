@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Intervals: 2nds and 3rds</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.bank button{margin:6px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.keys button{min-width:56px;font-size:19px}
+.slots{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.slot{width:84px;height:64px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:800;background:#fff;text-align:center}
+.slot.full{border-style:solid;border-color:var(--purple);background:var(--purple-l)}
+.pic{text-align:center;margin:10px 0;overflow-x:auto}
+.pic svg{display:inline-block;max-width:100%;height:auto}
+.cmp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px}
+table.t th{background:var(--navy);color:#fff;padding:8px;text-align:left}
+table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.tile{min-width:60px;padding:10px 6px;border:3px solid var(--line);border-radius:12px;background:#fff;font-size:20px;font-weight:800;text-align:center;cursor:pointer}
+.tile small{display:block;font-size:12px;font-weight:600;color:#6a5a40}
+.tile.on{border-color:var(--purple);background:var(--purple-l)}
+.tile.now{border-color:var(--green);box-shadow:0 0 0 4px var(--green-l)}
+.stream{background:linear-gradient(#bfe3f2,#9ccfe6);border:3px solid var(--gold);border-radius:18px;padding:14px 8px;margin:14px 0}.stones{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:520px;margin:0 auto}.stone{height:56px;border-radius:50%/40%;background:#d8d2c4;border:3px solid #8a8473;display:grid;place-items:center;font-weight:800;font-size:18px}.stone.me{background:#e8cf7a;border-color:var(--gold);box-shadow:0 0 0 4px #fff}.slot{width:64px}
+</style></head>
+<body data-lesson="mi3s2-w28-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE III</div><h1><a href="index.html" title="Back to the Spring map">Lesson 3 · Intervals: 2nds and 3rds</a></h1><div class="meta">Week 28 · The Woodwind Forest · Lesson 3 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] - one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] - one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="What Is an Interval?">
+<h2>📏 The distance between two notes</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to explain that an interval is the distance between two notes.</li><li>I will be able to tell a 2nd from a 3rd by counting letters, including both ends.</li><li>I will be able to name intervals aloud and record them.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w28-l3-m1"><b class="name">Ms. Melody</b>Instruments are not the only thing we measure in music. We also measure the <b>distance between two notes</b>. That distance is called an <b>interval</b>. Today you learn the two smallest ones.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="grid g2"><div class="card"><div class="word">A 2nd</div><div class="pic" id="st2nd"></div><p>Moves to the very next note, like C up to D.</p><button class="btn" onclick="['C4','D4'].forEach((n,i)=>pianoNote(F[n],.6,.22,i*.7))">▶ Hear a 2nd</button></div><div class="card"><div class="word">A 3rd</div><div class="pic" id="st3rd"></div><p>Skips one note, like C up to E. You skip over D.</p><button class="btn" onclick="['C4','E4'].forEach((n,i)=>pianoNote(F[n],.6,.22,i*.7))">▶ Hear a 3rd</button></div></div><div class="tiles" style="margin-top:6px"><div class="tile">C</div><div class="tile">D</div><div class="tile">E</div><div class="tile">F</div><div class="tile">G</div><div class="tile">A</div><div class="tile">B</div><div class="tile">C</div></div><p style="text-align:center">The music alphabet. Count the letters from the first note to the second, including both ends. C to D counts C, D: that is 2. C to E counts C, D, E: that is 3.</p><div class="act g"><span class="num">2</span><h3>Check the idea</h3><p>What is an interval in music?</p><div class="choice" data-q="q4" data-label="What is an interval" data-ans="The distance between two notes" data-ok="Yes. An interval is the distance between two notes." data-no="Not quite. Look at the heading of this lesson."><button>How loud a note is</button><button>The name of an instrument</button><button>How fast a song goes</button><button>The distance between two notes</button></div><p>The notes C and D are right next to each other. What interval is that?</p><div class="choice" data-q="q5" data-label="C and D" data-ans="A 2nd" data-ok="Yes. C and D are a 2nd." data-no="Count the letters: C, D. That is two."><button>A 3rd</button><button>A 5th</button><button>A 2nd</button><button>An octave</button></div><p>The notes C and E skip over one note (D). What interval is that?</p><div class="choice" data-q="q6" data-label="C and E" data-ans="A 3rd" data-ok="Yes. C, D, E is three letters, so it is a 3rd." data-no="Count C, D, E. That is three."><button>A 4th</button><button>A 3rd</button><button>A 2nd</button><button>A unison</button></div></div>
+<div class="next"><button class="btn">Continue to Stepping Stones →</button></div>
+</section>
+<section class="tab" data-title="Stepping Stones">
+<h2>🪨 Walk the stepping stones</h2><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w28-l3-m2"><b class="name">Ms. Melody</b>Here is a stream with eight stepping stones, from low C to high C. You start on the first stone. A <b>step</b> moves you one stone, which is a 2nd. A <b>hop</b> skips a stone and lands on the next, which is a 3rd. Reach the last stone in exactly <b>five moves</b>. Each move plays its notes.</div></div><div class="stream" data-obl-immersive="first-person walk across eight stepping stones: take steps (2nds) and hops (3rds) to reach high C"><div class="stones" id="stones"></div></div><div class="act"><span class="num">3</span><h3>Plan your five moves</h3><div style="text-align:center"><button class="btn green" id="mStep">⬆ Step (2nd)</button> <button class="btn green" id="mHop">⤴ Hop (3rd)</button> <button class="btn ghost" id="mReset">↺ Start over</button></div><div class="slots" id="mslots"></div><div class="fb" id="mfb"></div></div><div class="act g"><span class="num">4</span><h3>Count the hops</h3><p>You reached high C in five moves. How many of the moves were hops?</p><div class="choice" data-q="hops" data-label="Hops needed" data-ans="2" data-ok="Yes. Two hops (2 stones each) and three steps (1 stone each) cover 7 stones in 5 moves." data-no="Seven stones to cross in five moves. Try different mixes and see which one reaches high C."><button>3</button><button>1</button><button>2</button><button>4</button></div><p>Which pair of notes forms a 3rd?</p><div class="choice" data-q="q7" data-label="Which pair is a 3rd" data-ans="F up to A" data-ok="Yes. F, G, A is three letters, so it is a 3rd." data-no="A 3rd skips one note. Count the letters in each pair."><button>G up to A</button><button>D up to E</button><button>F up to A</button><button>C up to D</button></div></div>
+<div class="next"><button class="btn">Continue to Name the Intervals →</button></div>
+</section>
+<section class="tab" data-title="Name the Intervals">
+<h2>🎙️ Name the intervals</h2><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w28-l3-m3"><b class="name">Ms. Melody</b>Now name these four pairs. Remember: next door is a 2nd, and skipping one note is a 3rd.</div></div><div class="act g"><span class="num">5</span><h3>Four pairs</h3><div class="pic" id="stPairs"></div><p>D to E is a...</p><div class="choice" data-q="p1" data-label="D to E" data-ans="2nd" data-ok="Yes. D and E are next to each other." data-no="Count the letters: D, E."><button>2nd</button><button>3rd</button></div><p>F to A is a...</p><div class="choice" data-q="p2" data-label="F to A" data-ans="3rd" data-ok="Yes. F, G, A skips G." data-no="Count the letters: F, G, A."><button>2nd</button><button>3rd</button></div><p>G to A is a...</p><div class="choice" data-q="p3" data-label="G to A" data-ans="2nd" data-ok="Yes. G and A are next to each other." data-no="Count the letters: G, A."><button>3rd</button><button>2nd</button></div><p>C to E is a...</p><div class="choice" data-q="p4" data-label="C to E" data-ans="3rd" data-ok="Yes. C, D, E skips D." data-no="Count the letters: C, D, E."><button>3rd</button><button>2nd</button></div></div><div class="act"><span class="num">6</span><h3>Your recording: pick one</h3><p><b>A. Name the intervals.</b> Say each pair and its interval out loud: D to E, F to A, G to A, C to E. A 2nd moves to the next note. A 3rd skips one note.</p><p><b>B. Read aloud.</b> Read this passage clearly: "The clarinet uses a single reed and plays a wide range of notes. The bassoon uses a double reed and plays low and deep. An interval is the distance between two notes. A second moves to the next note, and a third skips one note."</p><p>Practice a few times, speak clearly and in time. Record with Canvas Studio, or upload a video or audio file, and turn it in the way your assignment page says.</p><h3>Which did you choose, A or B? Write your plan. For A, write each pair and its interval.</h3><textarea id="ans-choice" data-save="choice" data-label="My recording choice" placeholder="I chose ..."></textarea><table class="t"><tr><th>Your teacher looks for</th><th>Points</th></tr><tr><td>Musical accuracy: intervals correct, or passage accurate and clear</td><td>10</td></tr><tr><td>Effort and preparation: clearly practiced and confident</td><td>7</td></tr><tr><td>Task completion: recording follows the directions</td><td>5</td></tr><tr><td>Audio and video quality: clear to hear</td><td>3</td></tr></table></div><div class="act g5"><h3>⭐ Grade 5 Challenge</h3><p>Pick three starting notes from E, G and B. For each one, write the note a <b>2nd above</b> and the note a <b>3rd above</b>. Use the music alphabet C D E F G A B C to count.</p><h3>My three starting notes with a 2nd above and a 3rd above</h3><textarea id="ans-g5" data-save="g5" data-label="Grade 5 Challenge: my own intervals" placeholder="E: 2nd above is ..., 3rd above is ..."></textarea></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Yes. You count letters the same way going down. In this lesson we only name intervals going up.">Can an interval go down?</button><button data-a="Because an interval counts the notes from the first one to the second one, including both ends.">Why do you count the first note?</button><button data-a="There are bigger intervals, like a 4th and a 5th. You will meet them when you are ready.">What is next after a 3rd?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My interval notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w28-l3-m4"><b class="name">Ms. Melody</b>You can tell a 2nd from a 3rd now. Check your work and save your PDF.</div></div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I walked the stepping stones.</label><label><input type="checkbox"> I named the four intervals.</label><label><input type="checkbox"> I practiced and recorded my choice of A or B, and it is clear to hear.</label><label><input type="checkbox"> I added a new Weekly Entry to my Music Journal organizer. For A new word I wrote "interval" and what it means.</label></div><p>Tap <b>Save my PDF</b>. It records what you did in this lesson.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+
+</section>
+
+</main>
+<footer>Music Intermediate III · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or are AI-generated recordings. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const F={C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5};
+/* a woodwind voice made in the browser: kind = flute | oboe | clarinet | bassoon */
+function wind(freq,dur=.8,kind='flute',vol=.2,when=0){
+  if(kind==='flute'&&playSample('flute',freq,dur,vol,when))return;
+  const c=ac(),t=c.currentTime+when,g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+  const out=c.createGain();out.connect(c.destination);
+  let src=[];
+  if(kind==='flute'){const o=c.createOscillator();o.type='sine';o.frequency.value=freq;const o2=c.createOscillator();o2.type='sine';o2.frequency.value=freq*2;const g2=c.createGain();g2.gain.value=.12;o2.connect(g2);g2.connect(g);o.connect(g);src=[o,o2];
+    const n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;n.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq*2;bp.Q.value=2;const ng=c.createGain();ng.gain.value=.05;n.connect(bp);bp.connect(ng);ng.connect(g);src.push(n);
+    lg.gain.value=freq*.004;lfo.connect(lg);lg.connect(o.frequency);}
+  else{const o=c.createOscillator();const f=c.createBiquadFilter();
+    if(kind==='oboe'){o.type='sawtooth';f.type='bandpass';f.frequency.value=Math.max(1100,freq*3);f.Q.value=1.6;}
+    else if(kind==='clarinet'){o.type='square';f.type='lowpass';f.frequency.value=Math.min(2200,freq*5);f.Q.value=.8;}
+    else{o.type='sawtooth';f.type='lowpass';f.frequency.value=Math.min(900,freq*6);f.Q.value=2.2;}
+    o.frequency.value=freq;o.connect(f);f.connect(g);src=[o];lg.gain.value=freq*.005;lfo.connect(lg);lg.connect(o.frequency);}
+  lfo.frequency.value=kind==='flute'?5:5.5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);g.gain.setValueAtTime(vol,t+Math.max(.1,dur-.15));g.gain.linearRampToValueAtTime(0,t+dur);
+  g.connect(out);[...src,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05);});
+}
+function tune(list,kind,gap=.6,dur=.5,vol=.2){list.forEach((n,i)=>wind(F[n],dur,kind,vol,i*gap));}
+/* recorded clip if it exists, otherwise the browser voice above */
+function hear(file,fallback,max=8){
+  let used=false;const fb=()=>{if(!used){used=true;try{fallback();}catch(e){}}};
+  try{const a=new Audio('audio/'+file+'.mp3');a.addEventListener('error',fb);const p=a.play();if(p&&p.catch)p.catch(fb);setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){fb();}
+}
+const POS={C4:-2,D4:-1,E4:0,F4:1,G4:2,A4:3,B4:4,C5:5,D5:6,E5:7,F5:8};
+/* treble staff: items like 'E4:q' (quarter) or 'B4:h' (half); showNames puts the letter under each note */
+function staffNV(items,label,showNames){
+  const W=100+items.length*66,bot=112,sp=9;let s=`<svg viewBox="0 0 ${W} 160" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="${label}">`;
+  for(let i=0;i<5;i++)s+=`<line x1="8" x2="${W-8}" y1="${bot-i*2*sp}" y2="${bot-i*2*sp}" stroke="#2b2350" stroke-width="1.6"/>`;
+  s+=`<text x="12" y="${bot-1}" font-size="76" fill="#2b2350" font-family="'Segoe UI Symbol','Noto Music','Apple Symbols',serif">&#119070;</text>`;
+  items.forEach((it,i)=>{const [n,d]=it.split(':'),p=POS[n],x=100+i*66,y=bot-p*sp;
+    if(p<=-2)s+=`<line x1="${x-17}" x2="${x+17}" y1="${bot+2*sp}" y2="${bot+2*sp}" stroke="#2b2350" stroke-width="1.6"/>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="8" transform="rotate(-18 ${x} ${y})" fill="${d==='h'?'#fff':'#6b4e9e'}" stroke="#6b4e9e" stroke-width="2.4"/>`;
+    s+=p<4?`<line x1="${x+10}" x2="${x+10}" y1="${y}" y2="${y-34}" stroke="#6b4e9e" stroke-width="2.4"/>`:`<line x1="${x-10}" x2="${x-10}" y1="${y}" y2="${y+34}" stroke="#6b4e9e" stroke-width="2.4"/>`;
+    if(showNames)s+=`<text x="${x}" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#4b2a6b">${n[0]}</text>`;});
+  return s+'</svg>';}
+
+document.getElementById('st2nd').innerHTML=staffNV(['C4:q','D4:q'],'C up to D, a 2nd',true);
+document.getElementById('st3rd').innerHTML=staffNV(['C4:q','E4:q'],'C up to E, a 3rd',true);
+document.getElementById('stPairs').innerHTML=staffNV(['D4:q','E4:q','F4:q','A4:q','G4:q','A4:q','C4:q','E4:q'],'Four pairs: D to E, F to A, G to A, C to E',true);
+const NAMES=['C','D','E','F','G','A','B','C'],NN=['C4','D4','E4','F4','G4','A4','B4','C5'];
+let pos=0,moves=JSON.parse(localStorage.getItem('mi3s-w28-l3:moves')||'[]');
+const st=document.getElementById('stones'),ms=document.getElementById('mslots'),mfb=document.getElementById('mfb');
+function replay(){pos=0;moves.forEach(m=>pos=Math.min(7,pos+m));}
+function paintS(){replay();st.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='stone'+(i===pos?' me':'');d.textContent=n;st.appendChild(d);});
+ ms.innerHTML='';for(let i=0;i<5;i++){const s=document.createElement('div');s.className='slot'+(moves[i]?' full':'');s.textContent=moves[i]?(moves[i]===1?'step':'hop'):i+1;ms.appendChild(s);}
+ if(moves.length===5){const ok=pos===7;mfb.className='fb '+(ok?'ok':'no');mfb.textContent=ok?'You reached high C in five moves!':'You are on '+NAMES[pos]+'. Press start over and try a different mix of steps and hops.';}else{mfb.className='fb';mfb.textContent='';}
+ localStorage.setItem('mi3s-w28-l3:moves',JSON.stringify(moves));}
+function mv(m){if(moves.length>=5)return;if(pos+m>7){mfb.className='fb no';mfb.textContent='That move would jump past the last stone. Choose a different move.';return;}const from=pos;moves.push(m);paintS();tone2(from,pos);}
+function tone2(a,b){pianoNote(F[NN[a]],.5,.2);pianoNote(F[NN[b]],.5,.2,.55);}
+document.getElementById('mStep').onclick=()=>mv(1);document.getElementById('mHop').onclick=()=>mv(2);
+document.getElementById('mReset').onclick=()=>{moves=[];paintS();};paintS();
+window.pdfExtra=()=>`<h3>My stepping-stone moves</h3><p>${moves.map(m=>m===1?'step':'hop').join(', ')||'(none)'}</p>`;
+
+window.markDone=window.markDone||function(){};
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013110-w28-l3-intervals-2nds-and-3rds", "title": "Lesson 3 · Intervals: 2nds and 3rds", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013110","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[],"blocks":{}}</script>
+</body></html>

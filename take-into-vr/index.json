@@ -1,0 +1,474 @@
+{
+ "version": 1,
+ "module": "Music Intermediate 3 - Spring",
+ "made": "2026-12-11",
+ "lessons": [
+  {
+   "page": "w19-l1-treble-staff-review.html",
+   "heading": "Week 19 · Lesson 1",
+   "title": "Lesson 1 · Reading Quest: The Treble Staff",
+   "folder": "Week 19/Lesson 1",
+   "combined": {
+    "path": "Week 19/Lesson 1/Week 19 Lesson 1 - all cards.pdf",
+    "bytes": 185047
+   },
+   "files": [
+    {
+     "path": "Week 19/Lesson 1/Look closely/01 - A page from a music book made in Germany about 600 years ago.pdf",
+     "thumb": "thumbs/Week 19/Lesson 1/Look closely/01 - A page from a music book made in Germany about 600 years ago.jpg",
+     "activity": "Look closely",
+     "label": "A page from a music book made in Germany about 600 years ago",
+     "bytes": 185047
+    }
+   ]
+  },
+  {
+   "page": "w20-l2-reading-patterns-in-time.html",
+   "heading": "Week 20 · Lesson 2",
+   "title": "Lesson 2 · Reading Patterns in 4/4, 3/4 and 2/4",
+   "folder": "Week 20/Lesson 2",
+   "combined": {
+    "path": "Week 20/Lesson 2/Week 20 Lesson 2 - all cards.pdf",
+    "bytes": 1458818
+   },
+   "files": [
+    {
+     "path": "Week 20/Lesson 2/Look closely/01 - A metronome made about 1821 by Johann Maelzel.pdf",
+     "thumb": "thumbs/Week 20/Lesson 2/Look closely/01 - A metronome made about 1821 by Johann Maelzel.jpg",
+     "activity": "Look closely",
+     "label": "A metronome made about 1821 by Johann Maelzel",
+     "bytes": 1458818
+    }
+   ]
+  },
+  {
+   "page": "w21-l2-lively-rhythm-and-form.html",
+   "heading": "Week 21 · Lesson 2",
+   "title": "Lesson 2 · A Lively Rhythm and Song Form",
+   "folder": "Week 21/Lesson 2",
+   "combined": {
+    "path": "Week 21/Lesson 2/Week 21 Lesson 2 - all cards.pdf",
+    "bytes": 19319
+   },
+   "files": [
+    {
+     "path": "Week 21/Lesson 2/K-Pop stage/01 - Sign - K-Pop stage.pdf",
+     "thumb": "thumbs/Week 21/Lesson 2/K-Pop stage/01 - Sign - K-Pop stage.jpg",
+     "activity": "K-Pop stage",
+     "label": "K-Pop stage",
+     "bytes": 19319
+    }
+   ]
+  },
+  {
+   "page": "w22-l1-keeping-the-beat.html",
+   "heading": "Week 22 · Lesson 1",
+   "title": "Lesson 1 · Keeping the Beat",
+   "folder": "Week 22/Lesson 1",
+   "combined": {
+    "path": "Week 22/Lesson 1/Week 22 Lesson 1 - all cards.pdf",
+    "bytes": 912863
+   },
+   "files": [
+    {
+     "path": "Week 22/Lesson 1/Meet the Conductor/01 - A conductor named Arthur Nikisch.pdf",
+     "thumb": "thumbs/Week 22/Lesson 1/Meet the Conductor/01 - A conductor named Arthur Nikisch.jpg",
+     "activity": "Meet the Conductor",
+     "label": "A conductor named Arthur Nikisch",
+     "bytes": 559977
+    },
+    {
+     "path": "Week 22/Lesson 1/Meet the Conductor/02 - A huge orchestra and choir in 1916.pdf",
+     "thumb": "thumbs/Week 22/Lesson 1/Meet the Conductor/02 - A huge orchestra and choir in 1916.jpg",
+     "activity": "Meet the Conductor",
+     "label": "A huge orchestra and choir in 1916",
+     "bytes": 374965
+    }
+   ]
+  },
+  {
+   "page": "w23-l2-beating-patterns-drawing.html",
+   "heading": "Week 23 · Lesson 2",
+   "title": "Lesson 2 · Beating Patterns Drawing",
+   "folder": "Week 23/Lesson 2",
+   "combined": {
+    "path": "Week 23/Lesson 2/Week 23 Lesson 2 - all cards.pdf",
+    "bytes": 18905
+   },
+   "files": [
+    {
+     "path": "Week 23/Lesson 2/Rehearsal room/01 - Sign - Rehearsal room.pdf",
+     "thumb": "thumbs/Week 23/Lesson 2/Rehearsal room/01 - Sign - Rehearsal room.jpg",
+     "activity": "Rehearsal room",
+     "label": "Rehearsal room",
+     "bytes": 18905
+    }
+   ]
+  },
+  {
+   "page": "w24-l1-meet-the-string-family.html",
+   "heading": "Week 24 · Lesson 1",
+   "title": "Lesson 1 · Meet the String Family",
+   "folder": "Week 24/Lesson 1",
+   "combined": {
+    "path": "Week 24/Lesson 1/Week 24 Lesson 1 - all cards.pdf",
+    "bytes": 254914
+   },
+   "files": [
+    {
+     "path": "Week 24/Lesson 1/Meet the Family/01 - A real violin.pdf",
+     "thumb": "thumbs/Week 24/Lesson 1/Meet the Family/01 - A real violin.jpg",
+     "activity": "Meet the Family",
+     "label": "A real violin",
+     "bytes": 74323
+    },
+    {
+     "path": "Week 24/Lesson 1/Meet the Family/02 - A real viola.pdf",
+     "thumb": "thumbs/Week 24/Lesson 1/Meet the Family/02 - A real viola.jpg",
+     "activity": "Meet the Family",
+     "label": "A real viola",
+     "bytes": 76474
+    },
+    {
+     "path": "Week 24/Lesson 1/Meet the Family/03 - A real cello.pdf",
+     "thumb": "thumbs/Week 24/Lesson 1/Meet the Family/03 - A real cello.jpg",
+     "activity": "Meet the Family",
+     "label": "A real cello",
+     "bytes": 68312
+    },
+    {
+     "path": "Week 24/Lesson 1/Meet the Family/04 - A real double bass.pdf",
+     "thumb": "thumbs/Week 24/Lesson 1/Meet the Family/04 - A real double bass.jpg",
+     "activity": "Meet the Family",
+     "label": "A real double bass",
+     "bytes": 96924
+    }
+   ]
+  },
+  {
+   "page": "w24-l2-vivaldi-and-the-podium.html",
+   "heading": "Week 24 · Lesson 2",
+   "title": "Lesson 2 · Vivaldi and the Podium",
+   "folder": "Week 24/Lesson 2",
+   "combined": {
+    "path": "Week 24/Lesson 2/Week 24 Lesson 2 - all cards.pdf",
+    "bytes": 535150
+   },
+   "files": [
+    {
+     "path": "Week 24/Lesson 2/Look closely/01 - Venice in Vivaldi's time, painted by Canaletto around 1730.pdf",
+     "thumb": "thumbs/Week 24/Lesson 2/Look closely/01 - Venice in Vivaldi's time, painted by Canaletto around 1730.jpg",
+     "activity": "Look closely",
+     "label": "Venice in Vivaldi's time, painted by Canaletto around 1730",
+     "bytes": 307621
+    },
+    {
+     "path": "Week 24/Lesson 2/Look closely/02 - Antonio Vivaldi, in a picture made in 1725.pdf",
+     "thumb": "thumbs/Week 24/Lesson 2/Look closely/02 - Antonio Vivaldi, in a picture made in 1725.jpg",
+     "activity": "Look closely",
+     "label": "Antonio Vivaldi, in a picture made in 1725",
+     "bytes": 248054
+    }
+   ]
+  },
+  {
+   "page": "w25-l1-violin-and-viola.html",
+   "heading": "Week 25 · Lesson 1",
+   "title": "Lesson 1 · Violin and Viola: Twins with a Difference",
+   "folder": "Week 25/Lesson 1",
+   "combined": {
+    "path": "Week 25/Lesson 1/Week 25 Lesson 1 - all cards.pdf",
+    "bytes": 132003
+   },
+   "files": [
+    {
+     "path": "Week 25/Lesson 1/Meet the twins/01 - A real violin.pdf",
+     "thumb": "thumbs/Week 25/Lesson 1/Meet the twins/01 - A real violin.jpg",
+     "activity": "Meet the twins",
+     "label": "A real violin",
+     "bytes": 76074
+    },
+    {
+     "path": "Week 25/Lesson 1/Meet the twins/02 - A real viola.pdf",
+     "thumb": "thumbs/Week 25/Lesson 1/Meet the twins/02 - A real viola.jpg",
+     "activity": "Meet the twins",
+     "label": "A real viola",
+     "bytes": 78224
+    }
+   ]
+  },
+  {
+   "page": "w26-l1-cello-and-bass.html",
+   "heading": "Week 26 · Lesson 1",
+   "title": "Lesson 1 · Cello and Double Bass: Build the Foundation",
+   "folder": "Week 26/Lesson 1",
+   "combined": {
+    "path": "Week 26/Lesson 1/Week 26 Lesson 1 - all cards.pdf",
+    "bytes": 148092
+   },
+   "files": [
+    {
+     "path": "Week 26/Lesson 1/Meet the giants/01 - A real cello.pdf",
+     "thumb": "thumbs/Week 26/Lesson 1/Meet the giants/01 - A real cello.jpg",
+     "activity": "Meet the giants",
+     "label": "A real cello",
+     "bytes": 71367
+    },
+    {
+     "path": "Week 26/Lesson 1/Meet the giants/02 - A real double bass.pdf",
+     "thumb": "thumbs/Week 26/Lesson 1/Meet the giants/02 - A real double bass.jpg",
+     "activity": "Meet the giants",
+     "label": "A real double bass",
+     "bytes": 99977
+    }
+   ]
+  },
+  {
+   "page": "w27-l1-the-flute.html",
+   "heading": "Week 27 · Lesson 1",
+   "title": "Lesson 1 · The Flute: Bright Bird of the Forest",
+   "folder": "Week 27/Lesson 1",
+   "combined": {
+    "path": "Week 27/Lesson 1/Week 27 Lesson 1 - all cards.pdf",
+    "bytes": 78226
+   },
+   "files": [
+    {
+     "path": "Week 27/Lesson 1/The bright bird of the forest/01 - This flute is from a museum.pdf",
+     "thumb": "thumbs/Week 27/Lesson 1/The bright bird of the forest/01 - This flute is from a museum.jpg",
+     "activity": "The bright bird of the forest",
+     "label": "This flute is from a museum",
+     "bytes": 78226
+    }
+   ]
+  },
+  {
+   "page": "w27-l2-the-oboe.html",
+   "heading": "Week 27 · Lesson 2",
+   "title": "Lesson 2 · The Oboe: The Reedy Voice",
+   "folder": "Week 27/Lesson 2",
+   "combined": {
+    "path": "Week 27/Lesson 2/Week 27 Lesson 2 - all cards.pdf",
+    "bytes": 783190
+   },
+   "files": [
+    {
+     "path": "Week 27/Lesson 2/The Reedy Voice/01 - This oboe is from a museum.pdf",
+     "thumb": "thumbs/Week 27/Lesson 2/The Reedy Voice/01 - This oboe is from a museum.jpg",
+     "activity": "The Reedy Voice",
+     "label": "This oboe is from a museum",
+     "bytes": 783190
+    }
+   ]
+  },
+  {
+   "page": "w28-l1-the-clarinet.html",
+   "heading": "Week 28 · Lesson 1",
+   "title": "Lesson 1 · The Clarinet: The Smooth Voice",
+   "folder": "Week 28/Lesson 1",
+   "combined": {
+    "path": "Week 28/Lesson 1/Week 28 Lesson 1 - all cards.pdf",
+    "bytes": 91381
+   },
+   "files": [
+    {
+     "path": "Week 28/Lesson 1/Look and Listen/01 - This clarinet is from a museum.pdf",
+     "thumb": "thumbs/Week 28/Lesson 1/Look and Listen/01 - This clarinet is from a museum.jpg",
+     "activity": "Look and Listen",
+     "label": "This clarinet is from a museum",
+     "bytes": 91381
+    }
+   ]
+  },
+  {
+   "page": "w28-l2-the-bassoon.html",
+   "heading": "Week 28 · Lesson 2",
+   "title": "Lesson 2 · The Bassoon: The Deep Voice",
+   "folder": "Week 28/Lesson 2",
+   "combined": {
+    "path": "Week 28/Lesson 2/Week 28 Lesson 2 - all cards.pdf",
+    "bytes": 229308
+   },
+   "files": [
+    {
+     "path": "Week 28/Lesson 2/The Deep Voice/01 - This bassoon is from a museum.pdf",
+     "thumb": "thumbs/Week 28/Lesson 2/The Deep Voice/01 - This bassoon is from a museum.jpg",
+     "activity": "The Deep Voice",
+     "label": "This bassoon is from a museum",
+     "bytes": 229308
+    }
+   ]
+  },
+  {
+   "page": "w29-l1-the-trumpet.html",
+   "heading": "Week 29 · Lesson 1",
+   "title": "Lesson 1 · The Trumpet: Buzz, Press and Play",
+   "folder": "Week 29/Lesson 1",
+   "combined": {
+    "path": "Week 29/Lesson 1/Week 29 Lesson 1 - all cards.pdf",
+    "bytes": 197991
+   },
+   "files": [
+    {
+     "path": "Week 29/Lesson 1/The Trumpet/01 - This trumpet is from the 1860s.pdf",
+     "thumb": "thumbs/Week 29/Lesson 1/The Trumpet/01 - This trumpet is from the 1860s.jpg",
+     "activity": "The Trumpet",
+     "label": "This trumpet is from the 1860s",
+     "bytes": 197991
+    }
+   ]
+  },
+  {
+   "page": "w30-l1-the-french-horn.html",
+   "heading": "Week 30 · Lesson 1",
+   "title": "Lesson 1 · The French Horn",
+   "folder": "Week 30/Lesson 1",
+   "combined": {
+    "path": "Week 30/Lesson 1/Week 30 Lesson 1 - all cards.pdf",
+    "bytes": 235191
+   },
+   "files": [
+    {
+     "path": "Week 30/Lesson 1/The curly horn/01 - A real French horn with a coiled tube and a wide bell.pdf",
+     "thumb": "thumbs/Week 30/Lesson 1/The curly horn/01 - A real French horn with a coiled tube and a wide bell.jpg",
+     "activity": "The curly horn",
+     "label": "A real French horn with a coiled tube and a wide bell",
+     "bytes": 235191
+    }
+   ]
+  },
+  {
+   "page": "w31-l1-the-trombone.html",
+   "heading": "Week 31 · Lesson 1",
+   "title": "Lesson 1 · The Trombone: Slide, Do Not Press",
+   "folder": "Week 31/Lesson 1",
+   "combined": {
+    "path": "Week 31/Lesson 1/Week 31 Lesson 1 - all cards.pdf",
+    "bytes": 150496
+   },
+   "files": [
+    {
+     "path": "Week 31/Lesson 1/Glissando/01 - Find the long slide, the wide bell and the mouthpiece.pdf",
+     "thumb": "thumbs/Week 31/Lesson 1/Glissando/01 - Find the long slide, the wide bell and the mouthpiece.jpg",
+     "activity": "Glissando",
+     "label": "Find the long slide, the wide bell and the mouthpiece",
+     "bytes": 150496
+    }
+   ]
+  },
+  {
+   "page": "w32-l1-the-tuba.html",
+   "heading": "Week 32 · Lesson 1",
+   "title": "Lesson 1 · The Tuba: The Deep Foundation",
+   "folder": "Week 32/Lesson 1",
+   "combined": {
+    "path": "Week 32/Lesson 1/Week 32 Lesson 1 - all cards.pdf",
+    "bytes": 394319
+   },
+   "files": [
+    {
+     "path": "Week 32/Lesson 1/Size and sound/01 - Find the wide bell at the top, the coiled tubing and the mouthpiece.pdf",
+     "thumb": "thumbs/Week 32/Lesson 1/Size and sound/01 - Find the wide bell at the top, the coiled tubing and the mouthpiece.jpg",
+     "activity": "Size and sound",
+     "label": "Find the wide bell at the top, the coiled tubing and the mouthpiece",
+     "bytes": 394319
+    }
+   ]
+  },
+  {
+   "page": "w33-l1-pitched-and-unpitched-percussion.html",
+   "heading": "Week 33 · Lesson 1",
+   "title": "Lesson 1 · Pitched and Unpitched Percussion",
+   "folder": "Week 33/Lesson 1",
+   "combined": {
+    "path": "Week 33/Lesson 1/Week 33 Lesson 1 - all cards.pdf",
+    "bytes": 381755
+   },
+   "files": [
+    {
+     "path": "Week 33/Lesson 1/Workshop Walk/01 - Timpani on a concert stage.pdf",
+     "thumb": "thumbs/Week 33/Lesson 1/Workshop Walk/01 - Timpani on a concert stage.jpg",
+     "activity": "Workshop Walk",
+     "label": "Timpani on a concert stage",
+     "bytes": 381755
+    }
+   ]
+  },
+  {
+   "page": "w34-l1-rhythm-review.html",
+   "heading": "Week 34 · Lesson 1",
+   "title": "Lesson 1 · Rhythm Review",
+   "folder": "Week 34/Lesson 1",
+   "combined": {
+    "path": "Week 34/Lesson 1/Week 34 Lesson 1 - all cards.pdf",
+    "bytes": 305731
+   },
+   "files": [
+    {
+     "path": "Week 34/Lesson 1/Hear the difference/01 - An orchestra keeping the beat together.pdf",
+     "thumb": "thumbs/Week 34/Lesson 1/Hear the difference/01 - An orchestra keeping the beat together.jpg",
+     "activity": "Hear the difference",
+     "label": "An orchestra keeping the beat together",
+     "bytes": 305731
+    }
+   ]
+  },
+  {
+   "page": "w35-l1-the-treble-clef-map.html",
+   "heading": "Week 35 · Lesson 1",
+   "title": "Lesson 1 · The Treble Clef Map",
+   "folder": "Week 35/Lesson 1",
+   "combined": {
+    "path": "Week 35/Lesson 1/Week 35 Lesson 1 - all cards.pdf",
+    "bytes": 20384
+   },
+   "files": [
+    {
+     "path": "Week 35/Lesson 1/The Reading Map/01 - Sign - The Reading Map.pdf",
+     "thumb": "thumbs/Week 35/Lesson 1/The Reading Map/01 - Sign - The Reading Map.jpg",
+     "activity": "The Reading Map",
+     "label": "The Reading Map",
+     "bytes": 20384
+    }
+   ]
+  },
+  {
+   "page": "w36-l1-instruments-and-composers.html",
+   "heading": "Week 36 · Lesson 1",
+   "title": "Lesson 1 · Instruments and Composers",
+   "folder": "Week 36/Lesson 1",
+   "combined": {
+    "path": "Week 36/Lesson 1/Week 36 Lesson 1 - all cards.pdf",
+    "bytes": 374392
+   },
+   "files": [
+    {
+     "path": "Week 36/Lesson 1/Inside the Orchestra/01 - A huge orchestra and choir in 1916.pdf",
+     "thumb": "thumbs/Week 36/Lesson 1/Inside the Orchestra/01 - A huge orchestra and choir in 1916.jpg",
+     "activity": "Inside the Orchestra",
+     "label": "A huge orchestra and choir in 1916",
+     "bytes": 374392
+    }
+   ]
+  },
+  {
+   "page": "w37-l1-big-finish-and-concert-careers.html",
+   "heading": "Week 37 · Lesson 1",
+   "title": "Lesson 1 · Your Big Finish and Concert Careers",
+   "folder": "Week 37/Lesson 1",
+   "combined": {
+    "path": "Week 37/Lesson 1/Week 37 Lesson 1 - all cards.pdf",
+    "bytes": 21198
+   },
+   "files": [
+    {
+     "path": "Week 37/Lesson 1/Backstage at the Concert Hall/01 - Sign - Backstage at the Concert Hall.pdf",
+     "thumb": "thumbs/Week 37/Lesson 1/Backstage at the Concert Hall/01 - Sign - Backstage at the Concert Hall.jpg",
+     "activity": "Backstage at the Concert Hall",
+     "label": "Backstage at the Concert Hall",
+     "bytes": 21198
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Reading Notes with Accidentals</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.act.g5{border:3px solid var(--gold);background:#fffaf0}
+.act.g5 h3{color:#8a6a10}
+.big{font-size:30px;font-weight:900;text-align:center}
+.sym{font-size:64px;line-height:1;color:var(--purple)}
+.staff{display:block;margin:12px auto;max-width:100%;height:auto}
+.rowbtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.nb{border:3px solid var(--line);background:#fff;border-radius:14px;padding:6px 12px;font-size:30px;font-weight:900;cursor:pointer;min-width:70px}
+.nb.on{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l)}
+.cover .nb{color:transparent;background:repeating-linear-gradient(45deg,#e5ddc8 0 8px,#f1ebd9 8px 16px)}
+.staffwrap{overflow-x:auto;max-width:100%}
+
+.sig{display:flex;gap:12px;flex-wrap:wrap}
+.sig .card{flex:1;min-width:130px}
+.lk{background:#fff8e1;border:3px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:700}
+.beat{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.beat select{font-size:18px;padding:4px 8px}
+
+</style></head>
+<body data-lesson="mi3s2-w31-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE III</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Reading Notes with Accidentals</a></h1><div class="meta">Week 31 · The Brass Parade · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] - one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] - one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Look Left">
+<h2>👀 Look to the left</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to find the accidental just to the left of a note.</li><li>I will be able to say the name of a note and change it when it has an accidental.</li><li>I will be able to explain what a sharp, a flat and a natural do.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w31-l2-m1"><b class="name">Ms. Melody</b>An <b>accidental</b> is a symbol that changes a note for a moment. When you read a passage, look just to the <b>left</b> of each note. If you see a sharp, a flat or a natural, change the note before you play or say it. Say the letter first, then the accidental.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="sig"><div class="card"><div class="sym">♯</div><b>Sharp</b><p>raises a note one half step</p></div><div class="card"><div class="sym">♭</div><b>Flat</b><p>lowers a note one half step</p></div><div class="card"><div class="sym">♮</div><b>Natural</b><p>cancels a sharp or a flat</p></div></div><div class="lk">Reading rule: look just left of the note. See a symbol? Change the note first. Then say the letter, then the accidental.</div><div class="act g"><span class="num">2</span><h3>Graded checks</h3><p>What does a <b>sharp</b> do to a note?</p><div class="choice" data-q="c4" data-label="What a sharp does" data-ans="It raises the note one half step" data-ok="Right. A sharp raises a note one half step." data-no="Not quite. A sharp raises a note one half step."><button>It lowers the note one half step</button><button>It raises the note one half step</button><button>It makes the note silent</button><button>It makes the note longer</button></div><p>What does a <b>flat</b> do to a note?</p><div class="choice" data-q="c5" data-label="What a flat does" data-ans="It lowers the note one half step" data-ok="Yes. A flat lowers a note one half step." data-no="Not quite. A flat lowers a note one half step."><button>It lowers the note one half step</button><button>It raises the note one half step</button><button>It repeats the note</button><button>It cancels the key signature</button></div><p>Which accidental <b>cancels a sharp or a flat</b> and brings the note back to where it started?</p><div class="choice" data-q="c6" data-label="What cancels an accidental" data-ans="A natural" data-ok="Right. A natural cancels a sharp or a flat." data-no="Not quite. Which symbol puts the note back to plain?"><button>A sharp</button><button>A flat</button><button>A natural</button><button>A rest</button></div><p>True or false: an accidental changes a note for a moment, so you look just to the left of the note for the symbol.</p><div class="choice" data-q="c7" data-label="Where to find the accidental" data-ans="True" data-ok="Yes. The accidental sits just to the left of the note and changes it for a moment." data-no="Actually this is true. The symbol comes just before the note."><button>True</button><button>False</button></div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Look right in front of the note. The symbol sits to the left of the note head.">What if I forget the symbol?</button><button data-a="Not today. When you read out loud, you say the letter and then the accidental, clearly and in time.">Do I sing the notes?</button><button data-a="Saying the names helps your eyes and your brain learn the notes together. The more you read, the faster you get.">Why practice out loud?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Read with Help →</button></div>
+</section>
+<section class="tab" data-title="Read with Help">
+<h2>🎼 Read with help</h2><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w31-l2-m2"><b class="name">Ms. Melody</b>Read these five notes from left to right: <b>F, F sharp, F natural, E, B flat</b>. Watch for the accidentals. Tap each note to hear it, then read the whole row out loud, slow and steady.</div></div><div class="act g"><span class="num">3</span><h3>Row 1</h3><div class="staffwrap"><svg class="staff" id="st1" viewBox="0 0 560 170" width="560" role="img" aria-label="Five treble clef notes: F, F sharp, F natural, E, B flat"></svg></div><div class="rowbtns" id="r1"></div><div style="text-align:center;margin-top:10px"><button class="btn green" id="play1">▶ Play the row</button></div><p>What do you say for the second note?</p><div class="choice" data-q="r1a" data-label="Second note" data-ans="F sharp" data-ok="Yes! Letter first, then the accidental." data-no="Look at the symbol next to the second note."><button>F sharp</button><button>F flat</button><button>F natural</button><button>E sharp</button></div><p>What do you say for the third note, and what did it do?</p><div class="choice" data-q="r1b" data-label="Third note" data-ans="F natural, it cancels the sharp and goes back to plain F" data-ok="Yes! The natural cancels the sharp before it." data-no="The third note has a natural sign. What does a natural do?"><button>F sharp, it raises F</button><button>F natural, it cancels the sharp and goes back to plain F</button><button>F flat, it lowers F</button><button>F natural, it raises F one half step</button></div><p>What do you say for the last note?</p><div class="choice" data-q="r1c" data-label="Last note" data-ans="B flat" data-ok="Yes! The flat lowers the B one half step." data-no="Look at the symbol next to the last note."><button>B sharp</button><button>B natural</button><button>B flat</button><button>A flat</button></div></div><div class="next"><button class="btn">Continue to The Passage →</button></div>
+</section>
+<section class="tab" data-title="The Passage">
+<h2>🥁 The passage, in time</h2><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w31-l2-m3"><b class="name">Ms. Melody</b>Now the passage you will record: <b>G, F sharp, E, B flat, B natural</b>. Watch the accidentals and change those notes as you read. Practice it a few times, then try it with a steady beat so your reading keeps time.</div></div><div class="act g"><span class="num">4</span><h3>Practice with a steady beat</h3><div class="staffwrap"><svg class="staff" id="st2" viewBox="0 0 560 170" width="560" role="img" aria-label="Five treble clef notes: G, F sharp, E, B flat, B natural"></svg></div><div class="rowbtns" id="r2"></div><div class="beat"><label>Beat speed <select id="bpm"><option value="60">Slow</option><option value="80" selected>Medium</option><option value="100">Quick</option></select></label> <button class="btn green" id="bstart">▶ Start the beat</button> <button class="btn ghost" id="bstop">■ Stop</button></div><p>Say one note on each click: "G, F sharp, E, B flat, B natural." Keep going until it feels steady.</p><p>Which two notes in the passage are both B, but one has a flat and one has a natural?</p><div class="choice" data-q="pb" data-label="The two B notes" data-ans="The fourth and fifth notes" data-ok="Yes! B flat comes first, and then B natural cancels the flat." data-no="Look at the last two notes of the passage."><button>The first and second notes</button><button>The second and third notes</button><button>The fourth and fifth notes</button><button>The third and fourth notes</button></div></div><div class="act g5"><h3>⭐ Grade 5 Challenge</h3><p>Here is a longer row of seven notes: <b>E flat, G, A sharp, B natural, C sharp, D, E flat</b>. Tap the notes to hear them. Cover the row, then say it from memory. Write it with # for sharp and b for flat.</p><div class="rowbtns" id="r3"></div><div style="text-align:center;margin-top:10px"><button class="btn" id="cov">🙈 Cover the notes</button> <button class="btn ghost" id="unc">👀 Uncover</button> <button class="btn green" id="play3">▶ Play the row</button></div><textarea id="ans-mem" data-save="mem" data-label="Grade 5 Challenge: the seven-note row from memory" placeholder="Eb, G, ..."></textarea></div><div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 Record and wrap up</h2><div class="act g"><span class="num">6</span><h3>Record the passage</h3><p>Practice the short passage a few times. Then record yourself reading it out loud and in time: <b>G, F sharp, E, B flat, B natural</b>. Name and change the notes that have accidentals.</p><p>Turn your recording in to your teacher the way your teacher shows you: with Canvas Studio, or by uploading a video or audio file. The PDF from this page shows what you did here.</p></div><div class="act"><span class="num">7</span><h3>Self-check before you record</h3><div class="checklist"><label><input type="checkbox"> Musical accuracy (10): I named every note, changed the ones with accidentals, and kept a steady pace.</label><label><input type="checkbox"> Effort and preparation (7): I practiced the passage until I felt confident.</label><label><input type="checkbox"> Task completion (5): My reading follows the directions.</label><label><input type="checkbox"> Audio quality (3): My recording is clear to hear.</label></div></div><div class="act"><span class="num">8</span><h3>Write the passage down</h3><p>Type the passage the way you will say it, with the accidental after each letter.</p><textarea id="ans-pass" data-save="pass" data-label="The passage as I will read it" placeholder="G, F sharp, ..."></textarea></div><div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I read the row with help.</label><label><input type="checkbox"> I practiced the passage with the steady beat.</label><label><input type="checkbox"> I tried the Grade 5 Challenge.</label><label><input type="checkbox"> I recorded the passage and turned it in to my teacher.</label></div><p>Tap <b>Save my PDF</b>. Your teacher uses the PDF to see what you did on this page.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w31-l2-m4"><b class="name">Ms. Melody</b>You read with care and kept the beat. Looking to the left of each note will keep serving you in every piece you read.</div></div>
+</section>
+</main>
+<footer>Music Intermediate III · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or recorded for this course. Instrument photos: The Metropolitan Museum of Art, public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const SEMI=(f,n)=>f*Math.pow(2,n/12);
+const M2F=m=>440*Math.pow(2,(m-69)/12);
+function brass(freq,dur=1,vol=.2){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=freq;o2.frequency.value=freq*1.002;f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(freq*1.5,t);f.frequency.linearRampToValueAtTime(Math.min(5000,freq*7),t+.12);f.frequency.linearRampToValueAtTime(freq*3,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,Math.max(t+.07,t+dur-.12));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(f);o2.connect(f);f.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function hear(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb&&fb()}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.addEventListener('error',go);const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>a.pause(),max*1000)}catch(e){go()}}
+function soft(f,d=1.3,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;fl.type='lowpass';fl.frequency.value=f*3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.15);g.gain.setValueAtTime(v,Math.max(t+.16,t+d-.25));g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+d+.05)})}
+function ping(f,d=.7,v=.2){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);o2.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+d+.05)})}
+const SYM={'0':'','1':'\u266F','-1':'\u266D','2':'\u266E'};
+function nm(n){return n[0]+(n[2]===1?'\u266F':n[2]===-1?'\u266D':n[2]===2?'\u266E':'')}
+function say(n){return n[0]+(n[2]===1?' sharp':n[2]===-1?' flat':n[2]===2?' natural':'')}
+function staff(id,R,labels){const s=document.getElementById(id);const W=Math.max(560,110+R.length*75+30);s.setAttribute('viewBox','0 0 '+W+' 170');s.setAttribute('width',W);let h='';for(let i=0;i<5;i++)h+='<line x1="10" x2="'+(W-10)+'" y1="'+(40+i*20)+'" y2="'+(40+i*20)+'" stroke="#333" stroke-width="2"/>';h+='<text x="14" y="112" font-size="86" font-family="Noto Music,Segoe UI Symbol,serif">\uD834\uDD1E</text>';
+ R.forEach((n,i)=>{const x=110+i*75,y=120-n[1]*10;if(n[1]<=-2||n[1]>=10)h+='<line x1="'+(x-18)+'" x2="'+(x+18)+'" y1="'+y+'" y2="'+y+'" stroke="#333" stroke-width="2"/>';
+  h+='<ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="9" fill="#1d2330" transform="rotate(-18 '+x+' '+y+')"/><line x1="'+(n[1]<4?x+11:x-11)+'" x2="'+(n[1]<4?x+11:x-11)+'" y1="'+y+'" y2="'+(n[1]<4?y-52:y+52)+'" stroke="#1d2330" stroke-width="3"/>';
+  if(n[2])h+='<text x="'+(x-38)+'" y="'+(y+9)+'" font-size="30" font-weight="700" fill="#6b4e9e">'+SYM[n[2]]+'</text>';
+  if(labels)h+='<text x="'+(x-8)+'" y="162" font-size="22" font-weight="800" fill="#6a5a40">'+n[0]+'</text>';});
+ s.innerHTML=h}
+function noteBtns(id,R,key){const c=document.getElementById(id);R.forEach((n,i)=>{const b=document.createElement('button');b.className='nb';b.textContent=nm(n);b.setAttribute('aria-label',say(n));b.onclick=()=>{pianoNote(n[3],.7,.16);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),400);if(key)localStorage.setItem(key,'1')};c.appendChild(b)})}
+function playRow(R,id){[...document.getElementById(id).children].forEach((b,i)=>setTimeout(()=>{pianoNote(R[i][3],.5,.16);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),450)},i*650))}
+
+const R1=[['F',1,0,NOTE.F4],['F',1,1,SEMI(NOTE.F4,1)],['F',1,2,NOTE.F4],['E',0,0,NOTE.E4],['B',4,-1,SEMI(NOTE.B4,-1)]];
+const R2=[['G',2,0,NOTE.G4],['F',1,1,SEMI(NOTE.F4,1)],['E',0,0,NOTE.E4],['B',4,-1,SEMI(NOTE.B4,-1)],['B',4,2,NOTE.B4]];
+const R3=[['E',7,-1,SEMI(NOTE.E5,-1)],['G',2,0,NOTE.G4],['A',3,1,SEMI(NOTE.A4,1)],['B',4,2,NOTE.B4],['C',5,1,SEMI(NOTE.C5,1)],['D',6,0,NOTE.D5],['E',7,-1,SEMI(NOTE.E5,-1)]];
+staff('st1',R1,true);staff('st2',R2,true);
+noteBtns('r1',R1,'mi3s-w31-l2:r1');noteBtns('r2',R2,'mi3s-w31-l2:r2');noteBtns('r3',R3,'mi3s-w31-l2:r3');
+document.getElementById('play1').onclick=()=>{playRow(R1,'r1');localStorage.setItem('mi3s-w31-l2:r1','1')};
+document.getElementById('play3').onclick=()=>playRow(R3,'r3');
+const r3=document.getElementById('r3');document.getElementById('cov').onclick=()=>{r3.classList.add('cover');localStorage.setItem('mi3s-w31-l2:cov','1')};document.getElementById('unc').onclick=()=>r3.classList.remove('cover');
+let bt=null;document.getElementById('bstart').onclick=()=>{if(bt)clearInterval(bt);const ms=60000/+document.getElementById('bpm').value;let i=0;click(true);bt=setInterval(()=>{i++;click(i%4===0)},ms);localStorage.setItem('mi3s-w31-l2:beat','1')};
+document.getElementById('bstop').onclick=()=>{if(bt){clearInterval(bt);bt=null}};
+window.pdfExtra=()=>{const g=k=>localStorage.getItem('mi3s-w31-l2:'+k);return `<h3>Reading practice</h3><p>${g('r1')?'I read Row 1 with help.':'(not tried)'} ${g('beat')?'I practiced with a steady beat.':''} ${g('cov')?'I tried the seven-note row from memory.':''}</p><h3>Recording</h3><p>I turn in my recording to my teacher separately.</p>`};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013110-w31-l2-reading-notes-accidentals", "title": "Lesson 2 · Reading Notes with Accidentals", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013110","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.5b","role":"assess"},{"fw":"al","code":"9","role":"assess"}],"blocks":{"your-name":{"hash":"fd1fb8821c86","tags":[{"fw":"ar","code":"PR.5","role":"teach"},{"fw":"mo","code":"MU:Pr4B.5b","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"graded-checks":{"hash":"4868330331a3","tags":[{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.5b","role":"assess"},{"fw":"al","code":"9","role":"assess"}]},"ask-ms-melody":{"hash":"ad41dc5aab21","tags":[{"fw":"ar","code":"PR.5","role":"practice"},{"fw":"mo","code":"MU:Pr4B.5b","role":"practice"},{"fw":"al","code":"9","role":"practice"}]},"record-and-wrap-up":{"hash":"06f3f2a00d56","tags":[{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.5b","role":"assess"},{"fw":"al","code":"9","role":"assess"}]}}}</script>
+</body></html>
